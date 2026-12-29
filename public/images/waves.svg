@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" preserveAspectRatio="none">
+<defs>
+<linearGradient id="a" x2=".91" y2=".42"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c4b7ff" stop-opacity=".25"/><stop offset=".72" stop-color="#9386fd" stop-opacity=".36"/><stop offset="1" stop-color="#83b6ff" stop-opacity=".22"/></linearGradient>
+<linearGradient id="b" x2="0" y2="1"><stop stop-color="white" stop-opacity=".92"/><stop offset="1" stop-color="#e3e9ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="c"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M-80 475C550 990 925 330 1790 49V860H-80Z"/>
+<path fill="url(#b)" d="M-60 495C540 930 1020 410 1670 117V800H-60Z"/>
+<path fill="url(#a)" opacity=".58" d="M-100 557C470 830 1100 457 1680 290V800H-100Z"/>
+<path fill="url(#b)" d="M50 795C555 565 1232 725 1680 298V800Z"/>
+<g fill="none" stroke="url(#c)" stroke-width="1.3">
+<path opacity="0.65" d="M-40 465C560 1050 1090 175 1650 158"/>
+<path opacity="0.62" d="M-40 475C560 1037 1090 208 1650 167"/>
+<path opacity="0.60" d="M-40 485C560 1024 1090 241 1650 176"/>
+<path opacity="0.57" d="M-40 495C560 1011 1090 274 1650 185"/>
+<path opacity="0.54" d="M-40 505C560 998 1090 307 1650 194"/>
+<path opacity="0.52" d="M-40 515C560 985 1090 340 1650 203"/>
+<path opacity="0.49" d="M-40 525C560 972 1090 373 1650 212"/>
+<path opacity="0.46" d="M-40 535C560 959 1090 406 1650 221"/>
+<path opacity="0.43" d="M-40 545C560 946 1090 439 1650 230"/>
+<path opacity="0.41" d="M-40 555C560 933 1090 472 1650 239"/>
+<path opacity="0.38" d="M-40 565C560 920 1090 505 1650 248"/>
+<path opacity="0.35" d="M-40 575C560 907 1090 538 1650 257"/>
+<path opacity="0.33" d="M-40 585C560 894 1090 571 1650 266"/>
+<path opacity="0.30" d="M-40 595C560 881 1090 604 1650 275"/>
+<path opacity="0.27" d="M-40 605C560 868 1090 637 1650 284"/>
+<path opacity="0.25" d="M-40 615C560 855 1090 670 1650 293"/>
+<path opacity="0.22" d="M-40 625C560 842 1090 703 1650 302"/>
+<path opacity="0.19" d="M-40 635C560 829 1090 736 1650 311"/>
+</g></svg>

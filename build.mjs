@@ -1,0 +1,31 @@
+import { cp, mkdir, readFile, rm, writeFile, readdir } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import assert from "node:assert/strict";
+
+const read = file => readFile("public/" + file, "utf8");
+const [html, css, data, app] = await Promise.all(["index.html", "style.css", "catalog.js", "site.js"].map(read));
+const {catalog, featured, related} = runInNewContext(data + "\n;({catalog, featured, related})");
+assert.equal(catalog.length, 29);
+const names = new Set(catalog.map(t => t.title));
+assert.equal(names.size, catalog.length);
+for (const name of featured) assert(names.has(name), name);
+const shots = new Set(await readdir("public/images"));
+for (const tool of catalog) {
+  assert.equal(tool.steps.length, 3, tool.title);
+  assert(tool.steps.every(s => s.trim()));
+  assert(shots.has(tool.shot + ".webp"), tool.shot);
+  assert(["图片","视频","音频","PDF"].includes(tool.category));
+}
+for (const key of Object.keys(related)) assert(shots.has(key + ".webp"));
+for (const [,path] of (html + css).matchAll(/(?:src="|href="|url\()(images\/[^")]+)/g)) {
+  assert(shots.has(path.slice(7)), path);
+}
+for (const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'),id);
+assert(html.includes('href="https://github.com/MSiWPsP"'));
+new Function(data + "\n" + app);
+
+await rm("dist", {force:true, recursive:true});
+await mkdir("dist");
+await cp("public","dist",{recursive:true});
+await writeFile("dist/.nojekyll","");
+console.log("Validated " + catalog.length + " tools. Built dist/");
