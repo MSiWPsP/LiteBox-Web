@@ -20,7 +20,7 @@ for (const tool of catalog) {
   assert.equal(tool.steps.length, 3, tool.title);
   assert(tool.steps.every(s => s.trim()));
   assert(shots.has(tool.shot + ".webp"), tool.shot);
-  assert(["图片","视频","音频","PDF","文件"].includes(tool.category));
+  assert(["图片","视频","音频","PDF","文件","实用"].includes(tool.category));
 }
 for (const [,key] of html.matchAll(/data-shot="([^"]+)"/g)) assert(shots.has(key + ".webp"), key);
 for (const key of Object.keys(related)) assert(shots.has(key + ".webp"));

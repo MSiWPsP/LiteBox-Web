@@ -264,6 +264,9 @@ dialog::backdrop{background:#13142c99;backdrop-filter:blur(7px)}
 }
 .faq button{color:#5541d5;text-decoration:underline;text-underline-offset:3px}
 
+.tools,.stats{--accent:#00866e;--bg:#ddf8f1}
+.qrcode,.shield,.scan{--accent:#3277dd;--bg:#deeeff}
+.archive{--accent:#d47020;--bg:#ffedd8}
 .wifi{--accent:#6553eb;--bg:#e6e6ff}
 #browserShots{display:flex;gap:14px;margin-bottom:18px}
 #browserShots button{font-size:14px;color:#5541d5;padding:7px 14px;border-radius:16px;background:#efedff}

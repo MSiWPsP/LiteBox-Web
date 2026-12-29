@@ -9,6 +9,11 @@ const paths = {
   book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
   shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 5-5',
   user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a8 6 0 0 1 16 0v1',
+  tools:'M3 5h8m4 0h6M3 12h2m4 0h12M3 19h10m4 0h4M13 3v4M7 10v4M15 17v4',
+  qrcode:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM13 13h4v4h-4zM21 13v3M13 21h3M20 19v2h1',
+  stats:'M4 20v-8h3v8zM11 20V4h3v16zM18 20V9h3v11z',
+  archive:'M2 4h20v5H2zM4 9v11h16V9M9 13h6',
+  scan:'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M2 12h20',
   wifi:'M2 8Q12 -1 22 8M5.5 12Q12 6 18.5 12M9 16Q12 13 15 16M12 20h.01',
   folder:'M2 6a2 2 0 012-2h5l3 3h8a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2zM2 10h20',
   sliders:'M4 6h3m4 0h9M4 18h9m4 0h3M7 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0M13 18a2 2 0 1 1 4 0 2 2 0 1 1-4 0',
@@ -53,12 +58,13 @@ window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
 window.addEventListener('load', updateNav);
 
-const types = { 图片: 'photo', PDF: 'pdf', 视频: 'video', 音频: 'audio', 文件: 'folder' };
+const types = { 实用: 'tools', 图片: 'photo', PDF: 'pdf', 视频: 'video', 音频: 'audio', 文件: 'folder' };
 const filters = ['精选', ...Object.keys(types)];
 const imagePath = key => 'images/' + key + '.webp';
 const caption = t => related[t.shot] || t.title;
 // Align each real screenshot to the controls or output shown inside the card.
 const previewOffsets = {
+  'v0.7-qrgen': 59, 'v0.7-counts': 51, 'v0.7-qrread': 40, 'v0.7-pack': 46,
   'v0.6-transfer': 16, 'v0.5-unzip': 37, 'v0.5-rename': 49, 'v0.5-scan': 60, 'v0.5-shrink': 37,
   'v0.2-compare': 54, 'v0.3-grid': 41, 'v0.3-gif': 52, 'v0.3-watermark': 39,
   'v0.4-formats': 39, 'v0.4-sounds': 44, 'v0.4-soundtrim': 41
@@ -75,8 +81,10 @@ function preview(t) {
   return '<span class="crop"><img loading="lazy" src="' + imagePath(t.shot) +
     '" alt="' + caption(t) + '截图" style="transform:translateY(-' + (previewOffsets[t.shot] || 41) + '%)"></span>';
 }
+const specialIcons = { 无线传输:'wifi', 九宫格:'grid', 二维码生成:'qrcode', 图片识码:'scan',
+  字数统计:'stats', 'ZIP 打包':'archive', 文件校验:'shield' };
 function toolIcon(t) {
-  return t.title === '无线传输' ? 'wifi' : t.title === '九宫格' ? 'grid' : types[t.category];
+  return specialIcons[t.title] || types[t.category];
 }
 function card(t, mini) {
   const symbol = toolIcon(t);
@@ -93,6 +101,8 @@ function select(category) {
   $$('#filters button').forEach(b => b.setAttribute('aria-pressed', b.textContent === category));
   selection = category === '精选' ? featured.map(name => catalog.find(t => t.title === name))
     : catalog.filter(t => t.category === category);
+  // Match the app's second entry point without duplicating the tool in search.
+  if (category === '文件') selection.push(catalog.find(t => t.title === 'ZIP 打包'));
   $('#cards').innerHTML = selection.map((t,i) => card(t, i >= 4)).join('');
 }
 $$('#filters button').forEach(b => b.onclick = () => select(b.textContent));
