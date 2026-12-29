@@ -52,17 +52,18 @@ window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
 window.addEventListener('load', updateNav);
 
-const types = { 图片: 'photo', PDF: 'pdf', 视频: 'video', 音频: 'audio' };
+const types = { 图片: 'photo', PDF: 'pdf', 视频: 'video', 音频: 'audio', 文件: 'folder' };
 const filters = ['精选', ...Object.keys(types)];
 const imagePath = key => 'images/' + key + '.webp';
 const caption = t => related[t.shot] || t.title;
 // Align each real screenshot to the controls or output shown inside the card.
 const previewOffsets = {
+  'v0.5-unzip': 37, 'v0.5-rename': 49, 'v0.5-scan': 60, 'v0.5-shrink': 37,
   'v0.2-compare': 54, 'v0.3-grid': 41, 'v0.3-gif': 52, 'v0.3-watermark': 39,
   'v0.4-formats': 39, 'v0.4-sounds': 44, 'v0.4-soundtrim': 41
 };
 function preview(t) {
-  if (t.category === 'PDF') {
+  if (['PDF 合并','提取页面'].includes(t.title)) {
     const merge = t.title === 'PDF 合并';
     const pages = merge ? ['A','B','AB'] : ['1','2','3'];
     return '<span class="paper-demo" aria-hidden="true">' +
@@ -109,7 +110,7 @@ $('#allTools').onclick = () => {
   const opening = $('#catalog').hidden;
   $('#catalog').hidden = !opening;
   $('#allTools').setAttribute('aria-expanded', opening);
-  $('#allTools').innerHTML = (opening ? '收起工具列表' : '查看全部 29 款工具') + icon('down');
+  $('#allTools').innerHTML = (opening ? '收起工具列表' : '查看全部 ' + catalog.length + ' 款工具') + icon('down');
   if (opening) {
     $('#query').value = '';
     search();

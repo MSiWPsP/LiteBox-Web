@@ -5,7 +5,13 @@ import assert from "node:assert/strict";
 const read = file => readFile("public/" + file, "utf8");
 const [html, css, data, app] = await Promise.all(["index.html", "style.css", "catalog.js", "site.js"].map(read));
 const {catalog, featured, related} = runInNewContext(data + "\n;({catalog, featured, related})");
-assert.equal(catalog.length, 29);
+assert(catalog.length > 0);
+assert(html.includes('<strong>' + catalog.length + '</strong>已实现工具'));
+assert(html.includes('查看全部 ' + catalog.length + ' 款工具'));
+assert(html.includes(catalog.length + ' 款实用工具'));
+const version = html.match(/class="update"[^>]*>.*?<b>(v[\d.]+)<\/b>/)?.[1];
+assert(version && html.includes('<strong>' + version + '</strong>当前版本'));
+assert(html.includes('class="current"><label>' + version.slice(0, version.lastIndexOf('.')) + '</label>'));
 const names = new Set(catalog.map(t => t.title));
 assert.equal(names.size, catalog.length);
 for (const name of featured) assert(names.has(name), name);
@@ -14,8 +20,9 @@ for (const tool of catalog) {
   assert.equal(tool.steps.length, 3, tool.title);
   assert(tool.steps.every(s => s.trim()));
   assert(shots.has(tool.shot + ".webp"), tool.shot);
-  assert(["图片","视频","音频","PDF"].includes(tool.category));
+  assert(["图片","视频","音频","PDF","文件"].includes(tool.category));
 }
+for (const [,key] of html.matchAll(/data-shot="([^"]+)"/g)) assert(shots.has(key + ".webp"), key);
 for (const key of Object.keys(related)) assert(shots.has(key + ".webp"));
 for (const [,path] of (html + css).matchAll(/(?:src="|href="|url\()(images\/[^")]+)/g)) {
   assert(shots.has(path.slice(7)), path);

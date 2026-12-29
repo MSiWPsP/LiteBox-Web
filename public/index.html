@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafaff">
   <title>轻匣 LiteBox · iPhone 与 iPad 的随身文件工具箱</title>
-  <meta name="description" content="浏览轻匣 LiteBox 的 29 款本地图片、PDF、视频和音频工具，查看实际界面、使用指南和开发进度。">
+  <meta name="description" content="浏览轻匣 LiteBox 的 33 款本地图片、PDF、音视频和文件工具，查看实际界面、使用指南和开发进度。">
   <link rel="icon" href="images/mark.png">
-  <link rel="preload" as="image" href="images/v0.3-home.webp">
+  <link rel="preload" as="image" href="images/v0.5-home.webp">
   <link rel="stylesheet" href="style.css">
   <script src="catalog.js" defer></script>
   <script src="site.js" defer></script>
@@ -37,9 +37,9 @@
       <div class="aurora" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="update" href="#progress"><span class="status"></span><b>v0.4.0</b><span class="rule"></span>音视频工具已加入<i data-icon="chevron"></i></a>
+          <a class="update" href="#progress"><span class="status"></span><b>v0.5.0</b><span class="rule"></span>文档与文件工具已加入<i data-icon="chevron"></i></a>
           <h1 id="headline">你的随身<br><span>文件工具箱</span></h1>
-          <p>用轻匣处理图片、PDF、视频和音频。<br>29 款实用工具，文件处理全程在本机完成。</p>
+          <p>用轻匣处理图片、PDF、音视频和压缩包。<br>33 款实用工具，文件处理全程在本机完成。</p>
           <div class="cta">
             <a class="primary" href="#features">探索功能<i data-icon="arrow"></i></a>
             <a class="secondary" href="#guide"><i data-icon="book"></i>使用指南</a>
@@ -53,8 +53,8 @@
         <div class="visual" aria-label="轻匣应用界面">
           <div class="studio">
             <div class="orbit" aria-hidden="true"></div>
-            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.3-home">
-              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.3-home.webp">
+            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.5-home">
+              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.5-home.webp">
             </button>
             <button class="floater photo" data-category="图片" aria-label="探索图片处理工具"><img src="images/photo.svg" width="120" height="120" alt=""></button>
             <button class="floater pdf" data-category="PDF" aria-label="探索 PDF 工具"><img src="images/pdf.svg" width="120" height="120" alt=""></button>
@@ -72,9 +72,9 @@
         <div id="filters" class="filters" role="group" aria-label="筛选工具"></div>
       </div>
       <div class="cards" id="cards"></div>
-      <div class="more"><button id="allTools" class="pill" aria-expanded="false" aria-controls="catalog">查看全部 29 款工具<i data-icon="down"></i></button></div>
+      <div class="more"><button id="allTools" class="pill" aria-expanded="false" aria-controls="catalog">查看全部 33 款工具<i data-icon="down"></i></button></div>
       <div id="catalog" hidden>
-        <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="搜索工具，如压缩、GIF、OCR" aria-label="搜索全部工具"></label>
+        <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="搜索工具，如扫描、ZIP、GIF、OCR" aria-label="搜索全部工具"></label>
         <div class="tool-list" id="matches"></div>
         <p id="noResults" role="status" hidden>没有匹配的工具，试试其他关键词。</p>
       </div>
@@ -85,24 +85,25 @@
       <div class="wrap block progress-grid">
         <div class="progress-intro">
           <h2 id="progressTitle">开发进度</h2>
-          <p>轻匣目前处于开发阶段，最新版本已完成音视频工具的开发。下一步计划完善文档和文件管理。</p>
+          <p>轻匣目前处于开发阶段。现在可以扫描文档、压缩 PDF、解压 ZIP，还能给不同格式的文件批量改名。</p>
           <div class="numbers">
-            <div><strong>v0.4.0</strong>当前版本</div>
-            <div><strong>29</strong>已实现工具</div>
-            <div><strong>20</strong>通过的测试</div>
+            <div><strong>v0.5.0</strong>当前版本</div>
+            <div><strong>33</strong>已实现工具</div>
+            <div><strong>27</strong>通过的测试</div>
           </div>
           <p class="fine">测试基于 iOS 模拟器。尚未公开上架。</p>
         </div>
         <div>
           <ol class="timeline">
-            <li class="upcoming"><label>v0.5</label><div><h3>文档与文件管理 <em>下一步</em></h3><p>计划加入 PDF 压缩、文档扫描、ZIP 解压和批量重命名。</p></div></li>
-            <li class="current"><label>v0.4</label><div><h3>音视频工具 <em>当前版本</em></h3><p>新增 10 款工具，支持视频时间轴预览、音频波形和片段试听。</p></div></li>
+            <li class="upcoming"><label>v0.6</label><div><h3>局域网传输 <em>计划中</em></h3><p>计划支持在同一局域网内无线传输文件。</p></div></li>
+            <li class="current"><label>v0.5</label><div><h3>文档与文件管理 <em>当前版本</em></h3><p>新增 PDF 压缩、文档扫描、ZIP 解压和批量重命名。</p></div></li>
+            <li><label>v0.4</label><div><h3>音视频工具</h3><p>新增 10 款工具，支持视频时间轴预览、音频波形和片段试听。</p></div></li>
             <li><label>v0.3</label><div><h3>图片工具</h3><p>长图拼接、文字识别、智能抠图、GIF 制作等 11 款新工具。</p></div></li>
             <li><label>v0.2</label><div><h3>批量处理与文件管理</h3><p>支持多选、压缩前后对比、结果分享和深色外观。</p></div></li>
             <li><label>v0.1</label><div><h3>轻匣初版</h3><p>首批 8 款工具，包含图片压缩、PDF 合并和视频压缩。</p></div></li>
           </ol>
           <details class="future"><summary>查看后续设想<i data-icon="down"></i></summary>
-            <p>v0.6 局域网无线传输 · v0.7 实用工具 · v0.8 系统分享与快捷指令 · v1.0 正式发布准备。以上为初步设想，具体安排可能调整。</p>
+            <p>v0.7 实用工具 · v0.8 系统分享与快捷指令 · v1.0 正式发布准备。以上为初步设想，具体安排可能调整。</p>
           </details>
         </div>
       </div>
@@ -112,7 +113,7 @@
       <h2 id="guideTitle">使用指南</h2>
       <div class="guide-grid">
         <div class="steps">
-          <article><i data-icon="folder"></i><div><h3>01　导入文件</h3><p>在轻匣首页点「选择文件」，或先打开工具再从系统「文件」或相册导入。多选时请选择同类文件。</p></div></article>
+          <article><i data-icon="folder"></i><div><h3>01　导入文件</h3><p>在轻匣首页点「选择文件」，或先打开工具再从系统「文件」或相册导入。批量重命名可以混选不同类型。</p></div></article>
           <article><i data-icon="sliders"></i><div><h3>02　调整参数</h3><p>设置尺寸、格式或时间范围。批量任务共用参数，合并时可以点「编辑」调整顺序。</p></div></article>
           <article><i data-icon="share"></i><div><h3>03　保存与分享</h3><p>点「开始处理」，在结果页预览副本，并分享或另存。图片和视频还可直接保存到相册。</p></div></article>
         </div>
@@ -130,7 +131,7 @@
             <p>打开底部「设置」页，在外观中选择浅色、深色或跟随系统。<button data-shot="v0.2-settings">查看设置截图</button></p>
           </details>
           <details><summary>支持哪些设备？<i data-icon="down"></i></summary>
-            <p>目标系统为 iOS 17 或 iPadOS 17 及以上。智能抠图、文字识别和音视频格式支持受设备与系统能力影响，真机兼容性仍在验证。</p>
+            <p>目标系统为 iOS 17 或 iPadOS 17 及以上。文档扫描的相机功能需要支持系统扫描仪的真机。智能抠图、文字识别和音视频格式支持也受设备与系统能力影响。</p>
           </details>
         </div>
       </div>

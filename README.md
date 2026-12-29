@@ -2,7 +2,7 @@
 
 [网站](https://msiwpsp.github.io/LiteBox-Web/) · [开发者](https://github.com/MSiWPsP) · [桌面预览](docs/screenshots/desktop.png) · [手机预览](docs/screenshots/mobile.png)
 
-独立的简体中文响应式网站，展示轻匣的版本进度、29 款文件处理工具、iOS 模拟器界面和操作步骤。页面无需后端、外部字体或分析服务。只展示功能，不接收文件，也不提供应用安装包。
+独立的简体中文响应式网站，展示轻匣的版本进度、33 款文件处理工具、iOS 模拟器界面和操作步骤。页面无需后端、外部字体或分析服务。只展示功能，不接收文件，也不提供应用安装包。
 
 ## 开发
 
@@ -24,6 +24,6 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ## 更新内容
 
 - 在 public/catalog.js 修改工具、操作步骤、关联截图和精选清单。使用相关分类截图时，在 related 映射中标明页面名称。
-- 在 public/index.html 同步版本、工具数量、测试结果、时间线及常见问题。工具总数变化时同步更新 public/site.js 与 build.mjs 里的数量。
+- 在 public/index.html 同步版本、工具数量、测试结果、时间线及常见问题。构建会核对首页与工具清单中的数量和版本。部署后工作流会检查公网首页、工具清单和截图，更新版本时同步调整 .github/workflows/pages.yml 中的版本和资源路径。
 - 在 public/images 单独存放用示例数据生成的模拟器截图和图标。网站预览单独保存在 docs/screenshots。发布前核对截图中的文件名和内容。
 - 应用版本和路线图由此仓库维护，构建无需读取 iOS 仓库。
