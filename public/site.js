@@ -34,7 +34,7 @@ function toggleNav(open) {
 }
 $('#menu').onclick = () => toggleNav(!$('#topbar').classList.contains('open'));
 document.addEventListener('click', e => {
-  if ($('#topbar').classList.contains('open') && !e.target.closest('#menu')) toggleNav(false);
+  if ($('#topbar').classList.contains('open') && !e.composedPath().includes($('#menu'))) toggleNav(false);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && $('#topbar').classList.contains('open')) {
@@ -56,6 +56,23 @@ const types = { 图片: 'photo', PDF: 'pdf', 视频: 'video', 音频: 'audio' };
 const filters = ['精选', ...Object.keys(types)];
 const imagePath = key => 'images/' + key + '.webp';
 const caption = t => related[t.shot] || t.title;
+// Align each real screenshot to the controls or output shown inside the card.
+const previewOffsets = {
+  'v0.2-compare': 54, 'v0.3-grid': 41, 'v0.3-gif': 52, 'v0.3-watermark': 39,
+  'v0.4-formats': 39, 'v0.4-sounds': 44, 'v0.4-soundtrim': 41
+};
+function preview(t) {
+  if (t.category === 'PDF') {
+    const merge = t.title === 'PDF 合并';
+    const pages = merge ? ['A','B','AB'] : ['1','2','3'];
+    return '<span class="paper-demo" aria-hidden="true">' +
+      pages.map((p,i) => (merge && i === 2 ? icon('arrow') : '') +
+        '<span class="paper ' + (merge ? (i === 2 ? 'marked' : '') : (i ? 'marked' : '')) + '">' + p + '</span>').join('') +
+      '</span>';
+  }
+  return '<span class="crop"><img loading="lazy" src="' + imagePath(t.shot) +
+    '" alt="' + caption(t) + '截图" style="transform:translateY(-' + (previewOffsets[t.shot] || 41) + '%)"></span>';
+}
 function card(t, mini) {
   const symbol = t.title === '九宫格' ? 'grid' : types[t.category];
   const start = '<button data-id="' + t.id + '" class="' + (mini ? 'item ' : 'card ') + symbol + '">' +
@@ -63,7 +80,7 @@ function card(t, mini) {
   if (mini) return start + t.title + icon('chevron') + '</button>';
   return start + '<span class="launch">' + icon('external') + '</span><strong>' + t.title +
     '</strong><span class="desc">' + t.description + '</span>' +
-    '<img loading="lazy" src="' + imagePath(t.shot) + '" alt="' + caption(t) + '截图"></button>';
+    preview(t) + '</button>';
 }
 let selection, results, series, index;
 $('#filters').innerHTML = filters.map(name => '<button>' + name + '</button>').join('');
@@ -126,7 +143,7 @@ document.addEventListener('click', event => {
     showTool(series.findIndex(t => t.id === Number(tool.dataset.id)));
   } else if (shot) {
     $('#large').src = imagePath(shot.dataset.shot);
-    $('#large').alt = shot.querySelector('img').alt;
+    $('#large').alt = shot.querySelector('img')?.alt || shot.textContent;
     $('#viewer').showModal();
   } else if (event.target.closest('[data-close]') || event.target.matches('dialog')) {
     event.target.closest('dialog').close();

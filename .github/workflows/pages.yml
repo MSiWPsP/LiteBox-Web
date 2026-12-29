@@ -44,3 +44,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: publish
         uses: actions/deploy-pages@v4
+      - name: Verify public homepage and assets
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        shell: bash
+        run: |
+          base="${PAGE_URL%/}"
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error --location --max-time 15 "$base/?v=$GITHUB_SHA" -o index.html &&
+               grep -Fq '轻匣 LiteBox' index.html &&
+               curl --fail --silent --show-error --location --max-time 15 "$base/site.js?v=$GITHUB_SHA" -o site.js &&
+               grep -Fq 'function showTool' site.js &&
+               curl --fail --silent --show-error --location --max-time 15 "$base/images/v0.3-home.webp" -o home.webp &&
+               test -s home.webp; then
+              echo "Verified $base/"
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
