@@ -113,9 +113,17 @@ $$('[data-category]').forEach(b => b.onclick = () => {
 });
 select('精选');
 
+const aliases = {
+  '图片压缩':'瘦身 缩小 JPG', '文字识别':'扫描 提取文字', '二维码生成':'QR 扫码',
+  '图片识码':'QR 扫码', '文件校验':'SHA256 哈希', '无线传输':'WiFi',
+  'ZIP 打包':'文件 压缩 归档', 'ZIP 解压':'压缩包', '文本整理':'重复行 空行'
+};
 function search() {
-  const term = $('#query').value.trim().toLowerCase();
-  results = catalog.filter(t => [t.title, t.category, t.description].join(' ').toLowerCase().includes(term));
+  const terms = $('#query').value.trim().toLowerCase().split(/\s+/);
+  results = catalog.filter(t => {
+    const content = [t.title, t.category, t.description, aliases[t.title]].join(' ').toLowerCase();
+    return terms.every(term => content.includes(term));
+  });
   $('#matches').innerHTML = results.map(t => card(t, true)).join('');
   $('#noResults').hidden = results.length > 0;
 }
@@ -164,4 +172,16 @@ document.addEventListener('click', event => {
   } else if (event.target.closest('[data-close]') || event.target.matches('dialog')) {
     event.target.closest('dialog').close();
   }
+});
+
+const modes = $$('#libraryModes button');
+const previewButton = $('#libraryPreview');
+modes.forEach(button => button.onclick = () => {
+  modes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  const key = button.dataset.preview;
+  const image = previewButton.querySelector('img');
+  previewButton.dataset.shot = key;
+  image.alt = button.textContent;
+  image.src = imagePath(key);
+  $('#libraryTip').textContent = button.dataset.tip;
 });
