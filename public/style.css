@@ -263,3 +263,11 @@ dialog::backdrop{background:#13142c99;backdrop-filter:blur(7px)}
   *{transition:none!important}
 }
 .faq button{color:#5541d5;text-decoration:underline;text-underline-offset:3px}
+
+.wifi{--accent:#6553eb;--bg:#e6e6ff}
+#browserShots{display:flex;gap:14px;margin-bottom:18px}
+#browserShots button{font-size:14px;color:#5541d5;padding:7px 14px;border-radius:16px;background:#efedff}
+@media(max-width:700px){
+  #detailArt.wifi img{height:min(26vh,218px)}
+  #browserShots{margin-bottom:10px}
+}

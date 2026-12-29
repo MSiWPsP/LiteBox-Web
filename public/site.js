@@ -9,6 +9,7 @@ const paths = {
   book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
   shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 5-5',
   user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a8 6 0 0 1 16 0v1',
+  wifi:'M2 8Q12 -1 22 8M5.5 12Q12 6 18.5 12M9 16Q12 13 15 16M12 20h.01',
   folder:'M2 6a2 2 0 012-2h5l3 3h8a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2zM2 10h20',
   sliders:'M4 6h3m4 0h9M4 18h9m4 0h3M7 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0M13 18a2 2 0 1 1 4 0 2 2 0 1 1-4 0',
   share:'M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3',
@@ -58,7 +59,7 @@ const imagePath = key => 'images/' + key + '.webp';
 const caption = t => related[t.shot] || t.title;
 // Align each real screenshot to the controls or output shown inside the card.
 const previewOffsets = {
-  'v0.5-unzip': 37, 'v0.5-rename': 49, 'v0.5-scan': 60, 'v0.5-shrink': 37,
+  'v0.6-transfer': 16, 'v0.5-unzip': 37, 'v0.5-rename': 49, 'v0.5-scan': 60, 'v0.5-shrink': 37,
   'v0.2-compare': 54, 'v0.3-grid': 41, 'v0.3-gif': 52, 'v0.3-watermark': 39,
   'v0.4-formats': 39, 'v0.4-sounds': 44, 'v0.4-soundtrim': 41
 };
@@ -74,8 +75,11 @@ function preview(t) {
   return '<span class="crop"><img loading="lazy" src="' + imagePath(t.shot) +
     '" alt="' + caption(t) + '截图" style="transform:translateY(-' + (previewOffsets[t.shot] || 41) + '%)"></span>';
 }
+function toolIcon(t) {
+  return t.title === '无线传输' ? 'wifi' : t.title === '九宫格' ? 'grid' : types[t.category];
+}
 function card(t, mini) {
-  const symbol = t.title === '九宫格' ? 'grid' : types[t.category];
+  const symbol = toolIcon(t);
   const start = '<button data-id="' + t.id + '" class="' + (mini ? 'item ' : 'card ') + symbol + '">' +
     '<span class="badge">' + icon(symbol) + '</span>';
   if (mini) return start + t.title + icon('chevron') + '</button>';
@@ -126,7 +130,8 @@ function showTool(i) {
   $('#detailTitle').textContent = t.title;
   $('#detailText').textContent = t.description;
   $('#instructions').innerHTML = t.steps.map(step => '<li>' + step + '</li>').join('');
-  $('#detailArt').className = types[t.category];
+  $('#browserShots').hidden = t.title !== '无线传输';
+  $('#detailArt').className = toolIcon(t);
   $('#detailArt').innerHTML = '<button data-shot="' + t.shot + '"><img src="' + imagePath(t.shot) +
     '" alt="' + caption(t) + '截图"><span>' + (related[t.shot] ? '相关界面 · ' + caption(t) + ' · ' : '') + '点击放大</span></button>';
   $('.pager').hidden = series.length < 2;

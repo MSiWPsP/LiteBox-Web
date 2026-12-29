@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafaff">
   <title>轻匣 LiteBox · iPhone 与 iPad 的随身文件工具箱</title>
-  <meta name="description" content="浏览轻匣 LiteBox 的 33 款本地图片、PDF、音视频和文件工具，查看实际界面、使用指南和开发进度。">
+  <meta name="description" content="浏览轻匣 LiteBox 的 34 款本地图片、PDF、音视频和文件工具，查看实际界面、使用指南和开发进度。">
   <link rel="icon" href="images/mark.png">
-  <link rel="preload" as="image" href="images/v0.5-home.webp">
+  <link rel="preload" as="image" href="images/v0.6-home.webp">
   <link rel="stylesheet" href="style.css">
   <script src="catalog.js" defer></script>
   <script src="site.js" defer></script>
@@ -37,9 +37,9 @@
       <div class="aurora" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="update" href="#progress"><span class="status"></span><b>v0.5.0</b><span class="rule"></span>文档与文件工具已加入<i data-icon="chevron"></i></a>
+          <a class="update" href="#progress"><span class="status"></span><b>v0.6.0</b><span class="rule"></span>局域网无线传输已加入<i data-icon="chevron"></i></a>
           <h1 id="headline">你的随身<br><span>文件工具箱</span></h1>
-          <p>用轻匣处理图片、PDF、音视频和压缩包。<br>33 款实用工具，文件处理全程在本机完成。</p>
+          <p>处理图片、PDF、音视频和压缩包。<br>34 款实用工具，支持手机电脑无线互传。</p>
           <div class="cta">
             <a class="primary" href="#features">探索功能<i data-icon="arrow"></i></a>
             <a class="secondary" href="#guide"><i data-icon="book"></i>使用指南</a>
@@ -53,8 +53,8 @@
         <div class="visual" aria-label="轻匣应用界面">
           <div class="studio">
             <div class="orbit" aria-hidden="true"></div>
-            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.5-home">
-              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.5-home.webp">
+            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.6-home">
+              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.6-home.webp">
             </button>
             <button class="floater photo" data-category="图片" aria-label="探索图片处理工具"><img src="images/photo.svg" width="120" height="120" alt=""></button>
             <button class="floater pdf" data-category="PDF" aria-label="探索 PDF 工具"><img src="images/pdf.svg" width="120" height="120" alt=""></button>
@@ -72,7 +72,7 @@
         <div id="filters" class="filters" role="group" aria-label="筛选工具"></div>
       </div>
       <div class="cards" id="cards"></div>
-      <div class="more"><button id="allTools" class="pill" aria-expanded="false" aria-controls="catalog">查看全部 33 款工具<i data-icon="down"></i></button></div>
+      <div class="more"><button id="allTools" class="pill" aria-expanded="false" aria-controls="catalog">查看全部 34 款工具<i data-icon="down"></i></button></div>
       <div id="catalog" hidden>
         <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="搜索工具，如扫描、ZIP、GIF、OCR" aria-label="搜索全部工具"></label>
         <div class="tool-list" id="matches"></div>
@@ -85,25 +85,26 @@
       <div class="wrap block progress-grid">
         <div class="progress-intro">
           <h2 id="progressTitle">开发进度</h2>
-          <p>轻匣目前处于开发阶段。现在可以扫描文档、压缩 PDF、解压 ZIP，还能给不同格式的文件批量改名。</p>
+          <p>在同一个可信 Wi-Fi 下，电脑用浏览器就能与轻匣互传文件。手机端开启后，输入六位配对码即可连接。</p>
           <div class="numbers">
-            <div><strong>v0.5.0</strong>当前版本</div>
-            <div><strong>33</strong>已实现工具</div>
-            <div><strong>27</strong>通过的测试</div>
+            <div><strong>v0.6.0</strong>当前版本</div>
+            <div><strong>34</strong>已实现工具</div>
+            <div><strong>31</strong>通过的测试</div>
           </div>
           <p class="fine">测试基于 iOS 模拟器。尚未公开上架。</p>
         </div>
         <div>
           <ol class="timeline">
-            <li class="upcoming"><label>v0.6</label><div><h3>局域网传输 <em>计划中</em></h3><p>计划支持在同一局域网内无线传输文件。</p></div></li>
-            <li class="current"><label>v0.5</label><div><h3>文档与文件管理 <em>当前版本</em></h3><p>新增 PDF 压缩、文档扫描、ZIP 解压和批量重命名。</p></div></li>
+            <li class="upcoming"><label>v0.7</label><div><h3>实用工具 <em>计划中</em></h3><p>继续扩展日常工具，具体内容待定。</p></div></li>
+            <li class="current"><label>v0.6</label><div><h3>无线传输 <em>当前版本</em></h3><p>支持浏览器配对、拖放上传和下载手机上选中的文件。</p></div></li>
+            <li><label>v0.5</label><div><h3>文档与文件管理</h3><p>新增 PDF 压缩、文档扫描、ZIP 解压和批量重命名。</p></div></li>
             <li><label>v0.4</label><div><h3>音视频工具</h3><p>新增 10 款工具，支持视频时间轴预览、音频波形和片段试听。</p></div></li>
             <li><label>v0.3</label><div><h3>图片工具</h3><p>长图拼接、文字识别、智能抠图、GIF 制作等 11 款新工具。</p></div></li>
             <li><label>v0.2</label><div><h3>批量处理与文件管理</h3><p>支持多选、压缩前后对比、结果分享和深色外观。</p></div></li>
             <li><label>v0.1</label><div><h3>轻匣初版</h3><p>首批 8 款工具，包含图片压缩、PDF 合并和视频压缩。</p></div></li>
           </ol>
           <details class="future"><summary>查看后续设想<i data-icon="down"></i></summary>
-            <p>v0.7 实用工具 · v0.8 系统分享与快捷指令 · v1.0 正式发布准备。以上为初步设想，具体安排可能调整。</p>
+            <p>v0.8 系统分享与快捷指令 · v1.0 正式发布准备。以上为初步设想，具体安排可能调整。</p>
           </details>
         </div>
       </div>
@@ -122,13 +123,17 @@
             <p>轻匣仍在开发，尚未在 App Store 上架。当前测试构建未签名，无法直接安装。本页展示的是 iOS 原生应用，浏览器中可以查看截图和操作步骤。</p>
           </details>
           <details><summary>文件会上传到服务器吗？<i data-icon="down"></i></summary>
-            <p>轻匣在设备上处理文件，无需登录。打开尚未下载的 iCloud 文件时，系统需要联网。你主动选择的分享或云盘保存操作也可能使用网络。</p>
+            <p>轻匣在设备上处理文件，无需登录。无线传输时，文件直接在已配对的设备之间传送，官网不接收文件。打开尚未下载的 iCloud 文件时，系统需要联网。你主动选择的分享或云盘保存操作也可能使用网络。</p>
           </details>
           <details><summary>处理结果在哪里？会覆盖原件吗？<i data-icon="down"></i></summary>
             <p>结果另存到应用内的「文件」页，重名会自动编号。删除副本不影响原件。卸载应用前，请先将要保留的结果导出到系统「文件」或相册。</p>
           </details>
           <details><summary>如何切换深色模式？<i data-icon="down"></i></summary>
             <p>打开底部「设置」页，在外观中选择浅色、深色或跟随系统。<button data-shot="v0.2-settings">查看设置截图</button></p>
+          </details>
+          <details><summary>电脑如何与手机互传文件？<i data-icon="down"></i></summary>
+            <p>两台设备连接同一个可信 Wi-Fi。点轻匣首页的 Wi-Fi 图标，选择允许下载的文件，开启传输。在电脑浏览器打开手机显示的地址，输入六位配对码即可收发。请保持轻匣在前台。单个上传文件最多 500 MB。HTTP 未加密，请勿传输敏感文件。</p>
+            <p><button data-shot="v0.6-browser">查看电脑端界面</button> · <button data-shot="v0.6-pair">查看手机配对示例</button></p>
           </details>
           <details><summary>支持哪些设备？<i data-icon="down"></i></summary>
             <p>目标系统为 iOS 17 或 iPadOS 17 及以上。文档扫描的相机功能需要支持系统扫描仪的真机。智能抠图、文字识别和音视频格式支持也受设备与系统能力影响。</p>
@@ -149,6 +154,7 @@
       <div class="detail-copy">
         <span id="detailTag"></span><h2 id="detailTitle"></h2><p id="detailText"></p>
         <h3>操作步骤</h3><ol id="instructions"></ol>
+        <div id="browserShots" hidden><button data-shot="v0.6-browser">电脑端示例</button><button data-shot="v0.6-pair">配对示例</button></div>
         <div class="pager"><button id="prev"><i data-icon="left"></i>上一款</button><span id="counter"></span><button id="next">下一款<i data-icon="chevron"></i></button></div>
       </div>
     </div>
