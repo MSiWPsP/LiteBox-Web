@@ -7,7 +7,7 @@
   <title>轻匣 LiteBox · iPhone 与 iPad 的随身文件工具箱</title>
   <meta name="description" content="浏览轻匣 LiteBox 的 40 款本地工具，涵盖图片、PDF、音视频、二维码和文本，查看实际界面、使用指南和开发进度。">
   <link rel="icon" href="images/mark.png">
-  <link rel="preload" as="image" href="images/v0.7-home.webp">
+  <link rel="preload" as="image" href="images/v0.8-home.webp">
   <link rel="stylesheet" href="style.css">
   <script src="catalog.js" defer></script>
   <script src="site.js" defer></script>
@@ -37,9 +37,9 @@
       <div class="aurora" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="update" href="#progress"><span class="status"></span><b>v0.7.0</b><span class="rule"></span>新增 6 款实用工具<i data-icon="chevron"></i></a>
+          <a class="update" href="#system"><span class="status"></span><b>v0.8.0</b><span class="rule"></span>分享与快捷指令<i data-icon="chevron"></i></a>
           <h1 id="headline">你的随身<br><span>文件工具箱</span></h1>
-          <p>处理图片、文档、音视频和二维码。<br>40 款实用工具，支持手机电脑无线互传。</p>
+          <p>处理图片、文档、音视频和二维码。<br>40 款实用工具，支持系统分享与快捷指令。</p>
           <div class="cta">
             <a class="primary" href="#features">探索功能<i data-icon="arrow"></i></a>
             <a class="secondary" href="#guide"><i data-icon="book"></i>使用指南</a>
@@ -53,8 +53,8 @@
         <div class="visual" aria-label="轻匣应用界面">
           <div class="studio">
             <div class="orbit" aria-hidden="true"></div>
-            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.7-home">
-              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.7-home.webp">
+            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.8-home">
+              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.8-home.webp">
             </button>
             <button class="floater photo" data-category="图片" aria-label="探索图片处理工具"><img src="images/photo.svg" width="120" height="120" alt=""></button>
             <button class="floater pdf" data-category="PDF" aria-label="探索 PDF 工具"><img src="images/pdf.svg" width="120" height="120" alt=""></button>
@@ -78,6 +78,24 @@
         <div class="tool-list" id="matches"></div>
         <p id="noResults" role="status" hidden>没有匹配的工具，试试其他关键词。</p>
       </div>
+      <article id="system" aria-labelledby="systemTitle">
+        <div class="system-copy">
+          <span class="eyebrow">新版功能　/　v0.8</span>
+          <h3 id="systemTitle">从分享菜单开始</h3>
+          <p>分享一张照片、一段文字或一个网址，在系统分享菜单里选择「轻匣」。处理后直接复制或存到「文件」。</p>
+          <div class="examples">
+            <button data-shot="v0.8-shareqr"><i data-icon="qrcode"></i>网址生成二维码<i data-icon="chevron"></i></button>
+            <button data-shot="v0.8-sharetext"><i data-icon="tools"></i>整理分享的文字<i data-icon="chevron"></i></button>
+            <button data-shot="v0.8-openfile"><i data-icon="folder"></i>用轻匣打开文件<i data-icon="chevron"></i></button>
+            <button data-shot="v0.8-shortcuts"><i data-icon="sliders"></i>5 个快捷指令动作<i data-icon="chevron"></i></button>
+          </div>
+          <p class="fine">点选示例查看应用内面板与操作指南，截图来自 iOS 模拟器。</p>
+        </div>
+        <button class="panel-preview" data-shot="v0.8-shareimage">
+          <img src="images/v0.8-shareimage.webp" loading="lazy" alt="图片瘦身分享面板">
+          <span>图片瘦身 · 点击放大<i data-icon="external"></i></span>
+        </button>
+      </article>
       <noscript>请开启 JavaScript 查看功能截图及各工具的操作步骤。</noscript>
     </section>
 
@@ -85,18 +103,18 @@
       <div class="wrap block progress-grid">
         <div class="progress-intro">
           <h2 id="progressTitle">开发进度</h2>
-          <p>新增「实用」分类，支持生成和识别二维码、整理文本、统计字数、打包 ZIP 和校验文件。全部在本机完成。</p>
+          <p>在其他应用里分享一项内容，就能用轻匣快速处理。也可用 5 个快捷指令动作串联常用步骤。</p>
           <div class="numbers">
-            <div><strong>v0.7.0</strong>当前版本</div>
+            <div><strong>v0.8.0</strong>当前版本</div>
             <div><strong>40</strong>已实现工具</div>
-            <div><strong>40</strong>通过的测试</div>
+            <div><strong>48</strong>通过的测试</div>
           </div>
           <p class="fine">测试基于 iOS 模拟器。尚未公开上架。</p>
         </div>
         <div>
           <ol class="timeline">
-            <li class="upcoming"><label>v0.8</label><div><h3>系统分享与快捷指令 <em>计划中</em></h3><p>计划从系统分享菜单打开轻匣，并接入快捷指令。</p></div></li>
-            <li class="current"><label>v0.7</label><div><h3>实用工具 <em>当前版本</em></h3><p>增加 6 款工具，支持在「文件」页选中已有结果直接打包或校验。</p></div></li>
+            <li class="current"><label>v0.8</label><div><h3>系统分享与快捷指令 <em>当前版本</em></h3><p>新增分享面板、文件打开入口和 5 个快捷指令动作。</p></div></li>
+            <li><label>v0.7</label><div><h3>实用工具</h3><p>增加 6 款工具，支持在「文件」页选中已有结果直接打包或校验。</p></div></li>
             <li><label>v0.6</label><div><h3>无线传输</h3><p>支持浏览器配对、拖放上传和下载手机上选中的文件。</p></div></li>
             <li><label>v0.5</label><div><h3>文档与文件管理</h3><p>新增 PDF 压缩、文档扫描、ZIP 解压和批量重命名。</p></div></li>
             <li><label>v0.4</label><div><h3>音视频工具</h3><p>新增 10 款工具，支持视频时间轴预览、音频波形和片段试听。</p></div></li>
@@ -127,10 +145,17 @@
             <p>轻匣在设备上处理文件，无需登录。无线传输时，文件直接在已配对的设备之间传送，官网不接收文件。打开尚未下载的 iCloud 文件时，系统需要联网。你主动选择的分享或云盘保存操作也可能使用网络。</p>
           </details>
           <details><summary>处理结果在哪里？会覆盖原件吗？<i data-icon="down"></i></summary>
-            <p>结果另存到应用内的「文件」页，重名会自动编号。删除副本不影响原件。卸载应用前，请先将要保留的结果导出到系统「文件」或相册。</p>
+            <p>主应用的处理结果另存到应用内的「文件」页，重名会自动编号。删除副本不影响原件。卸载前请先导出。分享面板中的结果需自行复制或存储，快捷指令的结果会传给下一步。</p>
           </details>
           <details><summary>如何切换深色模式？<i data-icon="down"></i></summary>
-            <p>打开底部「设置」页，在外观中选择浅色、深色或跟随系统。<button data-shot="v0.2-settings">查看设置截图</button></p>
+            <p>打开底部「设置」页，在外观中选择浅色、深色或跟随系统。<button data-shot="v0.8-settings">查看设置截图</button></p>
+          </details>
+          <details><summary>如何使用分享面板？<i data-icon="down"></i></summary>
+            <p>一次分享一项。没看到轻匣时可在分享菜单的「更多」中查找。图片最多 30 MB，取首帧，长边最多 1600 像素。文本最多 256 KB，二维码最多 1000 个 UTF-8 字节。其他普通文件可在 100 MB 内计算 SHA-256。</p>
+            <p>要用完整工具，可在支持的应用里选择用轻匣打开文件，再点首页的「选择处理方式」。<button data-shot="v0.8-guide">查看分享指南</button> · <button data-shot="v0.8-sharedark">深色模式示例</button></p>
+          </details>
+          <details><summary>怎样创建快捷指令？<i data-icon="down"></i></summary>
+            <p>在系统「快捷指令」中新建指令，搜索轻匣。可添加文本整理、字数统计、二维码生成、图片瘦身或图片转 PDF。试试按顺序添加「选择照片」（关闭多选）、「图片转 PDF」、「存储文件」。<button data-shot="v0.8-shortcuts">查看动作指南</button></p>
           </details>
           <details><summary>电脑如何与手机互传文件？<i data-icon="down"></i></summary>
             <p>两台设备连接同一个可信 Wi-Fi。点轻匣首页的 Wi-Fi 图标，选择允许下载的文件，开启传输。在电脑浏览器打开手机显示的地址，输入六位配对码即可收发。请保持轻匣在前台。单个上传文件最多 500 MB。HTTP 未加密，请勿传输敏感文件。</p>

@@ -53,12 +53,13 @@ jobs:
           for attempt in {1..10}; do
             if curl --fail --silent --show-error --location --max-time 15 "$base/?v=$GITHUB_SHA" -o index.html &&
                grep -Fq '轻匣 LiteBox' index.html &&
-               grep -Fq 'v0.7.0' index.html &&
+               grep -Fq 'v0.8.0' index.html &&
+               grep -Fq '5 个快捷指令动作' index.html &&
                curl --fail --silent --show-error --location --max-time 15 "$base/catalog.js?v=$GITHUB_SHA" -o catalog.js &&
                grep -Fq '二维码生成' catalog.js &&
                curl --fail --silent --show-error --location --max-time 15 "$base/site.js?v=$GITHUB_SHA" -o site.js &&
                grep -Fq 'function showTool' site.js &&
-               curl --fail --silent --show-error --location --max-time 15 "$base/images/v0.7-home.webp" -o home.webp &&
+               curl --fail --silent --show-error --location --max-time 15 "$base/images/v0.8-home.webp" -o home.webp &&
                test -s home.webp; then
               echo "Verified $base/"
               exit 0
