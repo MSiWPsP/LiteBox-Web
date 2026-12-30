@@ -7,7 +7,7 @@
   <title>轻匣 LiteBox · iPhone 与 iPad 的随身文件工具箱</title>
   <meta name="description" content="浏览轻匣 LiteBox 的 40 款本地工具，涵盖图片、PDF、音视频、二维码和文本，查看实际界面、使用指南和开发进度。">
   <link rel="icon" href="images/mark.png">
-  <link rel="preload" as="image" href="images/v0.9-home.webp">
+  <link rel="preload" as="image" href="images/v1.0-home.webp">
   <link rel="stylesheet" href="style.css">
   <script src="catalog.js" defer></script>
   <script src="site.js" defer></script>
@@ -37,9 +37,9 @@
       <div class="aurora" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="update" href="#library"><span class="status"></span><b>v0.9.0</b><span class="rule"></span>文件管理与搜索<i data-icon="chevron"></i></a>
+          <a class="update" href="#library"><span class="status"></span><b>v1.0.0</b><span class="rule"></span>继续处理与恢复<i data-icon="chevron"></i></a>
           <h1 id="headline">你的随身<br><span>文件工具箱</span></h1>
-          <p>处理图片、文档、音视频和二维码。<br>40 款实用工具，支持系统分享与快捷指令。</p>
+          <p>图片转成 PDF，再接着压缩或提取页面。<br>40 款实用工具，在设备上处理你的文件。</p>
           <div class="cta">
             <a class="primary" href="#features">探索功能<i data-icon="arrow"></i></a>
             <a class="secondary" href="#guide"><i data-icon="book"></i>使用指南</a>
@@ -53,8 +53,8 @@
         <div class="visual" aria-label="轻匣应用界面">
           <div class="studio">
             <div class="orbit" aria-hidden="true"></div>
-            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v0.9-home">
-              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v0.9-home.webp">
+            <button class="phone" aria-label="放大查看轻匣首页截图" data-shot="v1.0-home">
+              <img alt="轻匣工具箱首页" width="760" height="1652" fetchpriority="high" src="images/v1.0-home.webp">
             </button>
             <button class="floater photo" data-category="图片" aria-label="探索图片处理工具"><img src="images/photo.svg" width="120" height="120" alt=""></button>
             <button class="floater pdf" data-category="PDF" aria-label="探索 PDF 工具"><img src="images/pdf.svg" width="120" height="120" alt=""></button>
@@ -80,21 +80,21 @@
       </div>
       <article id="library" aria-labelledby="libraryTitle">
         <div class="system-copy">
-          <span class="eyebrow">新版功能　/　v0.9</span>
-          <h3 id="libraryTitle">更快找到处理过的文件</h3>
-          <p>切换下方示例，查看轻匣在 iPhone 和 iPad 上的文件列表。</p>
-          <div id="libraryModes" role="group" aria-label="文件管理示例">
-            <button data-preview="v0.9-files" aria-pressed="true" data-tip="顶部显示全部副本的大小。下方标签只列出本机已有的类型和数量。">全部文件</button>
-            <button data-preview="v0.9-filepdf" aria-pressed="false" data-tip="点 PDF 只看 PDF 文件。搜索框中输入多个词时，文件名须包含所有关键词。">筛选 PDF</button>
-            <button data-preview="v0.9-filepick" aria-pressed="false" data-tip="点「选择」勾选文件，底栏显示合计大小。选「工具」可以将它们打包成 ZIP。">多选打包</button>
-            <button data-preview="v0.9-filelarge" aria-pressed="false" data-tip="点排序按钮，选择「从大到小」，优先查看占用空间最大的副本。">按大小排序</button>
-            <button data-preview="v0.9-filedark" aria-pressed="false" data-tip="在「设置」里切换深色外观，或让轻匣跟随系统。">深色模式</button>
-            <button data-preview="v0.9-tablet" aria-pressed="false" data-tip="iPad 上也能按类型、大小或文件名整理副本。点截图放大查看。">iPad 预览</button>
+          <span class="eyebrow">1.0 候选版　/　文件处理</span>
+          <h3 id="libraryTitle">做完一步，接着处理</h3>
+          <p>不用反复导入。把照片合成文档后，直接用这份 PDF 做下一步。切换示例查看实际界面。</p>
+          <div id="libraryModes" role="group" aria-label="文件处理示例">
+            <button data-preview="v1.0-pickimages" aria-pressed="true" data-tip="在首页选择照片后，轻匣会列出可用工具。选择「图片转 PDF」，即可按顺序生成一份文档。">匹配工具</button>
+            <button data-preview="v1.0-chain" aria-pressed="false" data-tip="在结果页点「继续处理这份结果」，再选择 PDF 压缩或提取页面。每一步都另存副本。">继续处理</button>
+            <button data-preview="v1.0-filepick" aria-pressed="false" data-tip="在「文件」页多选后点「继续处理」。选中不同格式时，可一起打包成 ZIP。">多选文件</button>
+            <button data-preview="v1.0-recovery" aria-pressed="false" data-tip="点「文件」页左上角的垃圾桶，再点「恢复」。遇到同名文件会自动编号。">最近删除</button>
+            <button data-preview="v1.0-pickdark" aria-pressed="false" data-tip="工具列表支持搜索，也会优先显示收藏的匹配项。在设置中切换深色外观。">深色模式</button>
+            <button data-preview="v1.0-tablet" aria-pressed="false" data-tip="在 iPad 上按类型和关键词筛选文件，长按其中一项可直接继续处理。">iPad 预览</button>
           </div>
-          <p id="libraryTip" aria-live="polite">顶部显示全部副本的大小。下方标签只列出本机已有的类型和数量。</p>
+          <p id="libraryTip" aria-live="polite">在首页选择照片后，轻匣会列出可用工具。选择「图片转 PDF」，即可按顺序生成一份文档。</p>
         </div>
-        <button id="libraryPreview" data-shot="v0.9-files">
-          <img src="images/v0.9-files.webp" loading="lazy" alt="全部文件">
+        <button id="libraryPreview" data-shot="v1.0-pickimages">
+          <img src="images/v1.0-pickimages.webp" loading="lazy" alt="匹配工具">
           <span>点击放大<i data-icon="external"></i></span>
         </button>
       </article>
@@ -123,17 +123,18 @@
       <div class="wrap block progress-grid">
         <div class="progress-intro">
           <h2 id="progressTitle">开发进度</h2>
-          <p>文件列表在后台读取，排序结果和缩略图可以复用。按类型筛选副本，多选时直接查看合计大小。</p>
+          <p>1.0 候选版支持在结果页和文件库中继续处理，误删的本地副本可以恢复。</p>
           <div class="numbers">
-            <div><strong>v0.9.0</strong>当前版本</div>
+            <div><strong>v1.0.0</strong>当前版本</div>
             <div><strong>40</strong>已实现工具</div>
-            <div><strong>56</strong>通过的测试</div>
+            <div><strong>64</strong>通过的测试</div>
           </div>
           <p class="fine">自动化测试在 iPhone 模拟器运行。已在 iPhone 与 iPad 模拟器安装启动，尚未完成真机验收或公开上架。</p>
         </div>
         <div>
           <ol class="timeline">
-            <li class="current"><label>v0.9</label><div><h3>文件管理与搜索 <em>当前版本</em></h3><p>按类型和多个关键词筛选，复用排序结果，优化批量删除与缩略图加载。</p></div></li>
+            <li class="current"><label>v1.0</label><div><h3>继续处理与恢复 <em>候选版</em></h3><p>按文件类型和数量推荐工具，新增最近删除、隐私与权限说明。</p></div></li>
+            <li><label>v0.9</label><div><h3>文件管理与搜索</h3><p>按类型和多个关键词筛选，复用排序结果，优化批量删除与缩略图加载。</p></div></li>
             <li><label>v0.8</label><div><h3>系统分享与快捷指令</h3><p>新增分享面板、文件打开入口和 5 个快捷指令动作。</p></div></li>
             <li><label>v0.7</label><div><h3>实用工具</h3><p>增加 6 款工具，支持在「文件」页选中已有结果直接打包或校验。</p></div></li>
             <li><label>v0.6</label><div><h3>无线传输</h3><p>支持浏览器配对、拖放上传和下载手机上选中的文件。</p></div></li>
@@ -144,7 +145,7 @@
             <li><label>v0.1</label><div><h3>轻匣初版</h3><p>首批 8 款工具，包含图片压缩、PDF 合并和视频压缩。</p></div></li>
           </ol>
           <details class="future"><summary>查看后续设想<i data-icon="down"></i></summary>
-            <p>v1.0 将进行正式发布前的准备。具体安排可能调整。</p>
+            <p>正式发布前还需验证真机签名安装、分享扩展、快捷指令及跨设备传输。</p>
           </details>
         </div>
       </div>
@@ -169,10 +170,16 @@
             <p>主应用的处理结果另存到应用内的「文件」页，重名会自动编号。删除副本不影响原件。卸载前请先导出。分享面板中的结果需自行复制或存储，快捷指令的结果会传给下一步。</p>
           </details>
           <details><summary>如何调整字号和深色模式？<i data-icon="down"></i></summary>
-            <p>轻匣跟随系统文字大小。使用辅助功能字号时，文件页的排序按钮会移至下一行。打开轻匣「设置」可切换浅色、深色或跟随系统。<button data-shot="v0.9-settings">查看设置截图</button> · <button data-shot="v0.9-readable">查看大字号示例</button></p>
+            <p>轻匣跟随系统文字大小。使用辅助功能字号时，文件页的排序按钮会移至下一行。打开轻匣「设置」可切换浅色、深色或跟随系统。<button data-shot="v1.0-settings">查看设置截图</button> · <button data-shot="v0.9-readable">查看大字号示例</button></p>
           </details>
           <details><summary>如何搜索工具和文件？<i data-icon="down"></i></summary>
             <p>首页点放大镜，输入「图片 压缩」或 OCR、Wi-Fi 等关键词。到「文件」页点类型标签，再按文件名或扩展名搜索。不同关键词之间用空格分开。更换筛选条件时会清空多选。<button data-shot="v0.9-searchtools">查看搜索示例</button></p>
+          </details>
+          <details><summary>怎样接着处理已有文件？<i data-icon="down"></i></summary>
+            <p>长按文件，或多选后点「继续处理」。轻匣只显示对所选文件都适用的工具。混合文件可选打包、批量重命名或无线传输。<button data-shot="v1.0-pickdocs">查看混合文件示例</button></p>
+          </details>
+          <details><summary>误删了文件怎么办？<i data-icon="down"></i></summary>
+            <p>在「文件」页左上角点垃圾桶，找到副本后点「恢复」。最近删除中的文件仍占用空间，左滑可永久删除单项，也可清空。永久删除或卸载应用后无法从轻匣找回。<button data-shot="v1.0-files">查看文件页</button></p>
           </details>
           <details><summary>如何使用分享面板？<i data-icon="down"></i></summary>
             <p>一次分享一项。没看到轻匣时可在分享菜单的「更多」中查找。图片最多 30 MB，取首帧，长边最多 1600 像素。文本最多 256 KB，二维码最多 1000 个 UTF-8 字节。其他普通文件可在 100 MB 内计算 SHA-256。</p>
@@ -185,6 +192,9 @@
             <p>两台设备连接同一个可信 Wi-Fi。点轻匣首页的 Wi-Fi 图标，选择允许下载的文件，开启传输。在电脑浏览器打开手机显示的地址，输入六位配对码即可收发。请保持轻匣在前台。单个上传文件最多 500 MB。HTTP 未加密，请勿传输敏感文件。</p>
             <p><button data-shot="v0.6-browser">查看电脑端界面</button> · <button data-shot="v0.6-pair">查看手机配对示例</button></p>
           </details>
+          <details><summary>轻匣需要什么权限？<i data-icon="down"></i></summary>
+            <p>扫描文档、保存到相册或开启无线传输时，系统可能分别请求相机、照片添加或本地网络权限。<button data-shot="v1.0-permissions">查看应用内说明</button></p>
+          </details>
           <details><summary>支持哪些设备？<i data-icon="down"></i></summary>
             <p>目标系统为 iOS 17 或 iPadOS 17 及以上。文档扫描的相机功能需要支持系统扫描仪的真机。智能抠图、文字识别和音视频格式支持也受设备与系统能力影响。</p>
           </details>
@@ -195,6 +205,7 @@
   <footer><div class="wrap">
     <a class="brand" href="#overview"><img src="images/mark.png" width="36" height="36" alt="">轻匣 <b>LiteBox</b></a>
     <a href="https://github.com/MSiWPsP" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>MSiWPsP<i data-icon="external"></i></a>
+    <a href="privacy.html">隐私与权限</a>
     <a href="#overview">回到顶部<i data-icon="up"></i></a>
   </div></footer>
   <dialog id="detail" aria-labelledby="detailTitle">

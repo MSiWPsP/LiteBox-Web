@@ -313,3 +313,15 @@ dialog::backdrop{background:#13142c99;backdrop-filter:blur(7px)}
  #libraryTitle{font-size:22px}
  #libraryModes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.policy{background:linear-gradient(#f1f2ff,white 400px)}
+.policy .wrap{max-width:760px}
+.policy header{display:flex;align-items:center;justify-content:space-between;padding:26px 0 54px}
+.policy h1{font-size:clamp(36px,6vw,54px);margin-top:12px}
+.policy h2{font-size:clamp(20px,3vw,26px);margin:32px 0 8px;line-height:1.45}
+.policy main{padding-bottom:60px}
+.policy main a,.policy header>a:last-child{color:#5040cb;text-decoration:underline;text-underline-offset:4px}
+.policy p,.policy li{line-height:1.9;color:#454b66;margin-bottom:12px}
+.policy ul{padding-left:1.4em}
+.policy .lead{font-size:18px;padding:20px;border-radius:18px;background:white;box-shadow:0 7px 25px #303c8710}
+@media(max-width:420px){.policy header{padding:22px 0 32px}.policy .brand,.policy .brand b{font-size:18px}.policy .lead{font-size:16px}.policy .brand img{width:34px;height:34px}}
